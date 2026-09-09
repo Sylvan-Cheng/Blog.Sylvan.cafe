@@ -7,53 +7,6 @@ const labelEnable = t(UI.codeBlock.enableWrap, locale);
 const labelDisable = t(UI.codeBlock.disableWrap, locale);
 ---
 
-<style is:global>
-  .code-wrap-btn {
-    position: relative;
-    width: 2rem;
-    min-width: 2rem;
-    height: 2rem;
-    padding: 0.375rem;
-  }
-
-  .code-wrap-btn svg {
-    width: 1.125rem;
-    height: 1.125rem;
-    flex: none;
-  }
-
-  .code-wrap-btn::after {
-    content: attr(data-tooltip);
-    position: absolute;
-    right: 0;
-    bottom: calc(100% + 0.5rem);
-    z-index: 30;
-    width: max-content;
-    max-width: min(16rem, calc(100vw - 2rem));
-    border: 1px solid var(--color-border);
-    border-radius: 0.25rem;
-    background: var(--color-foreground);
-    color: var(--color-background);
-    padding: 0.375rem 0.625rem;
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    line-height: 1.25rem;
-    text-align: center;
-    white-space: normal;
-    opacity: 0;
-    pointer-events: none;
-    translate: 0 0.25rem;
-    transition: opacity 150ms ease-out, translate 150ms ease-out;
-  }
-
-  .code-wrap-btn:hover::after,
-  .code-wrap-btn:focus-visible::after {
-    opacity: 1;
-    translate: 0;
-  }
-
-</style>
-
 <div
   hidden
   data-code-wrap-labels

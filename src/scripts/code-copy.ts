@@ -1,7 +1,11 @@
-import { getCodeActions } from "./code-block-toolbar";
+import { createCodeIcon, getCodeActions } from "./code-block-toolbar";
 import { initScript, onSwap, setCleanupTimeout } from "./lifecycle";
 
 const signal = initScript("__codeCopyAC");
+const copyIcon =
+  "M7 9.667A2.667 2.667 0 0 1 9.667 7h8.666A2.667 2.667 0 0 1 21 9.667v8.666A2.667 2.667 0 0 1 18.333 21H9.667A2.667 2.667 0 0 1 7 18.333z M4.012 16.737A2 2 0 0 1 3 15V5c0-1.1.9-2 2-2h10c.75 0 1.158.385 1.5 1";
+const checkIcon = "m5 12 5 5L20 7";
+const restoreTimeouts = new WeakMap<HTMLButtonElement, number>();
 
 function getLabels() {
   const labels = document.querySelector<HTMLElement>("[data-code-copy-labels]");
@@ -9,6 +13,19 @@ function getLabels() {
     copy: labels?.dataset.labelCopy ?? "Copy",
     copied: labels?.dataset.labelCopied ?? "Copied",
   };
+}
+
+function setCopyButtonState(
+  button: HTMLButtonElement,
+  copied: boolean,
+  labels: ReturnType<typeof getLabels>,
+): void {
+  const label = copied ? labels.copied : labels.copy;
+  button.replaceChildren(createCodeIcon(copied ? checkIcon : copyIcon));
+  button.dataset.copyState = copied ? "copied" : "idle";
+  button.dataset.tooltip = label;
+  button.title = label;
+  button.setAttribute("aria-label", label);
 }
 
 function canScrollHorizontally(code: HTMLElement, delta: number): boolean {
@@ -162,20 +179,27 @@ async function copyCode(block: HTMLElement, button: HTMLButtonElement) {
     await navigator.clipboard.writeText(clone.innerText ?? "");
   } catch {
     // Clipboard API can be unavailable in non-secure contexts.
+    return;
   }
 
-  button.innerText = copied;
-  setCleanupTimeout(
+  setCopyButtonState(button, true, { copy, copied });
+
+  const previousTimeout = restoreTimeouts.get(button);
+  if (previousTimeout !== undefined) clearTimeout(previousTimeout);
+
+  const timeoutId = setCleanupTimeout(
     () => {
-      button.innerText = copy;
+      restoreTimeouts.delete(button);
+      setCopyButtonState(button, false, { copy, copied });
     },
     700,
     signal,
   );
+  restoreTimeouts.set(button, timeoutId);
 }
 
 function attachCopyButtons() {
-  const { copy } = getLabels();
+  const labels = getLabels();
   const codeBlocks = Array.from(
     document.querySelectorAll<HTMLElement>("pre.astro-code"),
   );
@@ -193,7 +217,7 @@ function attachCopyButtons() {
     const copyButton = document.createElement("button");
     copyButton.className = "copy-btn code-action-btn";
     copyButton.type = "button";
-    copyButton.innerText = copy;
+    setCopyButtonState(copyButton, false, labels);
     codeBlock.setAttribute("tabindex", "0");
     getCodeActions(codeBlock).appendChild(copyButton);
 

@@ -8,13 +8,24 @@ const labelCopied = t(UI.codeBlock.copied, locale);
 ---
 
 <style is:global>
+  .astro-code {
+    --code-action-size: 2rem;
+    --code-action-gap: 0.25rem;
+    --code-actions-inset: 0.75rem;
+    --code-actions-width: calc(
+      var(--code-action-size) + var(--code-action-size) +
+        var(--code-action-gap) +
+        var(--code-actions-inset)
+    );
+  }
+
   .code-actions {
     position: absolute;
-    right: 0.75rem;
+    right: var(--code-actions-inset);
     z-index: 12;
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: var(--code-action-gap);
   }
 
   .code-actions--filename {
@@ -26,10 +37,16 @@ const labelCopied = t(UI.codeBlock.copied, locale);
   }
 
   .code-action-btn {
+    position: relative;
     display: inline-flex;
-    min-height: 2rem;
+    inline-size: var(--code-action-size);
+    min-inline-size: var(--code-action-size);
+    block-size: var(--code-action-size);
+    min-block-size: var(--code-action-size);
     align-items: center;
     justify-content: center;
+    flex: none;
+    padding: 0.375rem;
     border: 1px solid var(--color-border);
     border-radius: 0.25rem;
     background: var(--color-surface-muted);
@@ -43,6 +60,12 @@ const labelCopied = t(UI.codeBlock.copied, locale);
       color 150ms ease-out;
   }
 
+  .code-action-btn svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+  }
+
   .code-action-btn:hover,
   .code-action-btn:focus-visible {
     border-color: var(--color-accent);
@@ -50,13 +73,34 @@ const labelCopied = t(UI.codeBlock.copied, locale);
     color: var(--color-accent);
   }
 
-  .code-action-btn[aria-pressed="true"] {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
+  .code-action-btn[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.5rem);
+    z-index: 30;
+    width: max-content;
+    max-width: min(16rem, calc(100vw - 2rem));
+    border: 1px solid var(--color-border);
+    border-radius: 0.25rem;
+    background: var(--color-foreground);
+    color: var(--color-background);
+    padding: 0.375rem 0.625rem;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    text-align: center;
+    white-space: normal;
+    opacity: 0;
+    pointer-events: none;
+    translate: 0 0.25rem;
+    transition: opacity 150ms ease-out, translate 150ms ease-out;
   }
 
-  .copy-btn {
-    padding: 0.25rem 0.5rem;
+  .code-action-btn[data-tooltip]:hover::after,
+  .code-action-btn[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    translate: 0;
   }
 
   .code-scrollbar {
@@ -85,20 +129,19 @@ const labelCopied = t(UI.codeBlock.copied, locale);
   }
 
   @media (max-width: 639px) {
+    .astro-code {
+      --code-actions-inset: 0.5rem;
+    }
+
     .code-actions {
-      right: 0.5rem;
+      right: var(--code-actions-inset);
     }
 
     .astro-code[data-filename] > span {
-      max-width: calc(100% - 9rem);
+      max-width: calc(100% - var(--code-actions-width) - 1rem);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-    }
-
-    .copy-btn {
-      min-width: 2rem;
-      padding-inline: 0.375rem;
     }
   }
 
