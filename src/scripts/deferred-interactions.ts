@@ -7,6 +7,7 @@ let shareReady: Promise<void> | null = null;
 let tooltipReady: Promise<void> | null = null;
 let codeCopyReady: Promise<void> | null = null;
 let codeFoldingReady: Promise<void> | null = null;
+let codeWrapReady: Promise<void> | null = null;
 const pageCleanups: Array<() => void> = [];
 
 function addPageCleanup(fn: () => void): void {
@@ -42,6 +43,11 @@ function loadCodeCopy() {
 function loadCodeFolding() {
   codeFoldingReady ??= import("./code-folding").then(() => {});
   return codeFoldingReady;
+}
+
+function loadCodeWrap() {
+  codeWrapReady ??= import("./code-wrap").then(() => {});
+  return codeWrapReady;
 }
 
 function onFirstIntent(
@@ -195,12 +201,18 @@ function initTooltipLoader(): void {
 }
 
 function initCodeLoader(): void {
-  const codeBlocks = document.querySelectorAll("pre");
-  if (codeBlocks.length === 0 || (codeCopyReady && codeFoldingReady)) return;
+  const codeBlocks = document.querySelectorAll("pre.astro-code");
+  const needsFolding = Boolean(document.querySelector("pre[data-collapse]"));
+  if (
+    codeBlocks.length === 0 ||
+    (codeCopyReady && codeWrapReady && (!needsFolding || codeFoldingReady))
+  )
+    return;
 
   const loadCodeInteractions = () => {
     void loadCodeCopy();
-    if (document.querySelector("pre[data-collapse]")) {
+    void loadCodeWrap();
+    if (needsFolding) {
       void loadCodeFolding();
     }
   };

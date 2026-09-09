@@ -46,6 +46,28 @@ function resetCollapsedStyles(code: HTMLElement, isCollapsed: boolean) {
   code.style.setProperty("-webkit-mask-image", "none");
 }
 
+function measureCodeHeight(pre: HTMLElement, code: HTMLElement): number {
+  const wasCollapsed = pre.classList.contains("cf-collapsed");
+  const previousMaxHeight = code.style.maxHeight;
+  const previousOverflow = code.style.overflow;
+  const previousMask = code.style.maskImage;
+  const previousWebkitMask = code.style.getPropertyValue("-webkit-mask-image");
+
+  pre.classList.remove("cf-collapsed");
+  code.style.maxHeight = "none";
+  code.style.overflow = "hidden";
+  code.style.maskImage = "none";
+  code.style.setProperty("-webkit-mask-image", "none");
+  const fullHeight = code.scrollHeight;
+
+  code.style.maxHeight = previousMaxHeight;
+  code.style.overflow = previousOverflow;
+  code.style.maskImage = previousMask;
+  code.style.setProperty("-webkit-mask-image", previousWebkitMask);
+  if (wasCollapsed) pre.classList.add("cf-collapsed");
+  return fullHeight;
+}
+
 function initCodeFolding() {
   const labels = getLabels();
   const pres = document.querySelectorAll<HTMLElement>("pre[data-collapse]");
@@ -73,17 +95,12 @@ function initCodeFolding() {
     requestAnimationFrame(() => {
       if (signal.aborted) return;
 
-      const fullHeight = code.scrollHeight;
+      let fullHeight = code.scrollHeight;
       code.style.visibility = "";
       code.style.transition = "";
       code.style.maxHeight = "";
       code.style.maskImage = "";
       code.style.setProperty("-webkit-mask-image", "");
-
-      if (fullHeight <= maxHeightPx) {
-        resetCollapsedStyles(code, false);
-        return;
-      }
 
       const button = document.createElement("button");
       button.className = "cf-btn";
@@ -100,10 +117,53 @@ function initCodeFolding() {
       button.setAttribute("aria-expanded", "false");
       button.setAttribute("aria-label", labels.expand);
       button.style.bottom = "-0.75rem";
+      button.hidden = fullHeight <= maxHeightPx;
       pre.appendChild(button);
-      pre.classList.add("cf-collapsed");
+      if (button.hidden) resetCollapsedStyles(code, false);
+      else pre.classList.add("cf-collapsed");
 
       let animating = false;
+      let wrapRefreshPending = false;
+
+      const refreshWrapHeight = () => {
+        const shouldCollapse = button.getAttribute("aria-expanded") === "false";
+        fullHeight = measureCodeHeight(pre, code);
+        if (fullHeight <= maxHeightPx) {
+          pre.classList.remove("cf-collapsed");
+          resetCollapsedStyles(code, false);
+          button.hidden = true;
+          return;
+        }
+
+        button.hidden = false;
+        if (shouldCollapse) {
+          pre.classList.add("cf-collapsed");
+          resetCollapsedStyles(code, true);
+        } else {
+          code.style.maxHeight = "none";
+          code.style.overflow = "";
+        }
+      };
+
+      const finishAnimation = () => {
+        resetCollapsedStyles(code, pre.classList.contains("cf-collapsed"));
+        animating = false;
+        if (!wrapRefreshPending) return;
+        wrapRefreshPending = false;
+        refreshWrapHeight();
+      };
+
+      pre.addEventListener(
+        "code-wrap-change",
+        () => {
+          if (animating) {
+            wrapRefreshPending = true;
+            return;
+          }
+          refreshWrapHeight();
+        },
+        { signal },
+      );
 
       button.addEventListener(
         "click",
@@ -147,11 +207,7 @@ function initCodeFolding() {
           const safetyTimer = setCleanupTimeout(
             () => {
               if (!animating) return;
-              resetCollapsedStyles(
-                code,
-                pre.classList.contains("cf-collapsed"),
-              );
-              animating = false;
+              finishAnimation();
             },
             computedDuration + 300,
             signal,
@@ -162,11 +218,7 @@ function initCodeFolding() {
             (event) => {
               if (event.propertyName !== "max-height") return;
               clearTimeout(safetyTimer);
-              resetCollapsedStyles(
-                code,
-                pre.classList.contains("cf-collapsed"),
-              );
-              animating = false;
+              finishAnimation();
             },
             { once: true, signal },
           );

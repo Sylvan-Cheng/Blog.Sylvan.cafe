@@ -1,3 +1,4 @@
+import { getCodeActions } from "./code-block-toolbar";
 import { initScript, onSwap, setCleanupTimeout } from "./lifecycle";
 
 const signal = initScript("__codeCopyAC");
@@ -51,6 +52,7 @@ function attachCodeScrollbar(block: HTMLElement, code: HTMLElement) {
   };
 
   code.addEventListener("scroll", update, { passive: true, signal });
+  block.addEventListener("code-wrap-change", update, { signal });
 
   const handleWheel = (event: WheelEvent) => {
     if (track.hidden) return;
@@ -174,7 +176,9 @@ async function copyCode(block: HTMLElement, button: HTMLButtonElement) {
 
 function attachCopyButtons() {
   const { copy } = getLabels();
-  const codeBlocks = Array.from(document.querySelectorAll<HTMLElement>("pre"));
+  const codeBlocks = Array.from(
+    document.querySelectorAll<HTMLElement>("pre.astro-code"),
+  );
 
   for (const codeBlock of codeBlocks) {
     if (codeBlock.classList.contains("copy-ready")) continue;
@@ -186,17 +190,12 @@ function attachCopyButtons() {
     const wrapper = document.createElement("div");
     wrapper.style.position = "relative";
 
-    const topClass =
-      codeBlock.dataset.filename !== undefined
-        ? "top-(--file-name-offset)"
-        : "-top-3";
-
     const copyButton = document.createElement("button");
-    copyButton.className = `copy-btn ${topClass}`;
+    copyButton.className = "copy-btn code-action-btn";
     copyButton.type = "button";
     copyButton.innerText = copy;
     codeBlock.setAttribute("tabindex", "0");
-    codeBlock.appendChild(copyButton);
+    getCodeActions(codeBlock).appendChild(copyButton);
 
     codeBlock.parentNode?.insertBefore(wrapper, codeBlock);
     wrapper.appendChild(codeBlock);

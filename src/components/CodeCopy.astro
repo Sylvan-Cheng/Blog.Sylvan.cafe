@@ -8,24 +8,55 @@ const labelCopied = t(UI.codeBlock.copied, locale);
 ---
 
 <style is:global>
-  .copy-btn {
+  .code-actions {
     position: absolute;
     right: 0.75rem;
-    border-radius: 0.25rem;
-    background: var(--color-surface-muted);
-    border: 1px solid var(--color-border);
-    padding: 0.25rem 0.5rem;
-    font-size: 0.75rem;
-    line-height: 1rem;
-    color: var(--color-foreground);
-    font-weight: 500;
-    font-family: var(--font-body);
-    transition: background-color 150ms ease-out;
+    z-index: 12;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
   }
 
-  .copy-btn:hover,
-  .copy-btn:focus-visible {
+  .code-actions--filename {
+    top: var(--file-name-offset);
+  }
+
+  .code-actions--default {
+    top: -0.75rem;
+  }
+
+  .code-action-btn {
+    display: inline-flex;
+    min-height: 2rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    border-radius: 0.25rem;
+    background: var(--color-surface-muted);
+    color: var(--color-foreground);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out,
+      color 150ms ease-out;
+  }
+
+  .code-action-btn:hover,
+  .code-action-btn:focus-visible {
+    border-color: var(--color-accent);
     background: var(--color-border);
+    color: var(--color-accent);
+  }
+
+  .code-action-btn[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .copy-btn {
+    padding: 0.25rem 0.5rem;
   }
 
   .code-scrollbar {
@@ -51,6 +82,24 @@ const labelCopied = t(UI.codeBlock.copied, locale);
   .astro-code.code-scroll-enhanced:focus > .code-scrollbar {
     opacity: 1;
     pointer-events: auto;
+  }
+
+  @media (max-width: 639px) {
+    .code-actions {
+      right: 0.5rem;
+    }
+
+    .astro-code[data-filename] > span {
+      max-width: calc(100% - 9rem);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      min-width: 2rem;
+      padding-inline: 0.375rem;
+    }
   }
 
   .code-scrollbar-thumb {
