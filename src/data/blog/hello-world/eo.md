@@ -81,7 +81,7 @@ Jen **grasa** teksto, jen *kursiva* teksto, jen ***grasa kursiva*** teksto, jen 
 
 [Astro Retejo](https://astro.build/) estas la statika reteja generatoro uzata de ĉi tiu blogo.
 
-<img src="https://s3.sylvan.cafe/img/blog/2026/05/ENDFIELD-1778172445940.avif" alt="Arknights: Endfield" width="800" height="450" loading="lazy" />
+<img src="https://s3.sylvan.me/img/blog/2026/05/ENDFIELD-1778172445940.avif" alt="Arknights: Endfield" width="800" height="450" loading="lazy" />
 
 ### Blokcitaĵoj
 

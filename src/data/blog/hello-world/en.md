@@ -80,7 +80,7 @@ This is **bold** text, this is *italic* text, this is ***bold italic*** text, th
 
 [Astro Website](https://astro.build/) is the static site generator used by this blog.
 
-<img src="https://s3.sylvan.cafe/img/blog/2026/05/ENDFIELD-1778172445940.avif" alt="Arknights: Endfield" width="800" height="450" loading="lazy" />
+<img src="https://s3.sylvan.me/img/blog/2026/05/ENDFIELD-1778172445940.avif" alt="Arknights: Endfield" width="800" height="450" loading="lazy" />
 
 ### Blockquotes
 

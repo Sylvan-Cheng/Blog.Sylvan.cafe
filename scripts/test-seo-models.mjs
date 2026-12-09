@@ -34,21 +34,21 @@ const alternateLocales = getLocalesWithUrls(["zh", "en", "ja"], {
 assert.deepEqual(alternateLocales, ["zh", "en"]);
 assert.deepEqual(getLocalesWithUrls(["zh", "en"]), ["zh", "en"]);
 assert.equal(
-  shouldIncludeInSitemap("https://blog.sylvan.cafe/zh/search/"),
+  shouldIncludeInSitemap("https://blog.sylvan.me/zh/search/"),
   false,
 );
 assert.equal(
-  shouldIncludeInSitemap("https://blog.sylvan.cafe/zh/posts/search/"),
+  shouldIncludeInSitemap("https://blog.sylvan.me/zh/posts/search/"),
   true,
 );
-assert.equal(shouldIncludeInSitemap("https://blog.sylvan.cafe/"), false);
+assert.equal(shouldIncludeInSitemap("https://blog.sylvan.me/"), false);
 assert.equal(
   buildStructuredData({
     title: "文章标题",
     author: "Author",
     description: "A sufficiently descriptive article.",
-    socialImageURL: new URL("https://blog.sylvan.cafe/og.png"),
-    canonicalURL: "https://blog.sylvan.cafe/zh/posts/example/",
+    socialImageURL: new URL("https://blog.sylvan.me/og.png"),
+    canonicalURL: "https://blog.sylvan.me/zh/posts/example/",
     locale: "zh-CN",
     pubDatetime: new Date("2026-01-01T00:00:00Z"),
   }).headline,
@@ -63,8 +63,8 @@ assert.match(
     title: "</script>",
     author: "Author",
     description: "A sufficiently descriptive article.",
-    socialImageURL: new URL("https://blog.sylvan.cafe/og.png"),
-    canonicalURL: "https://blog.sylvan.cafe/zh/posts/example/",
+    socialImageURL: new URL("https://blog.sylvan.me/og.png"),
+    canonicalURL: "https://blog.sylvan.me/zh/posts/example/",
     locale: "zh-CN",
     pubDatetime: new Date("2026-01-01T00:00:00Z"),
   })),

@@ -19,7 +19,7 @@ export const SOCIALS = [
   },
   {
     name: "Mail",
-    href: "mailto:me@sylvan.cafe",
+    href: "mailto:hi@sylvan.me",
     linkTitle: `Send an email to ${SITE.title}`,
     icon: "tabler:mail",
   },

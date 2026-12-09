@@ -59,6 +59,7 @@
   .giscus-frame,
   /* code toolbar buttons */
   .copy-btn,
+  .code-actions,
   .cf-btn,
   /* metadata & share */
   [data-print-hide] {

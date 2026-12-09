@@ -77,6 +77,20 @@ export const postSection = {
       ru: "Скопировано",
       eo: "Kopiite",
     } satisfies Dict,
+    enableWrap: {
+      zh: "启用自动换行",
+      en: "Enable word wrap",
+      ja: "自動折り返しを有効化",
+      ru: "Включить перенос строк",
+      eo: "Ŝalti aŭtomatan linian ĉirkaŭigon",
+    } satisfies Dict,
+    disableWrap: {
+      zh: "禁用自动换行",
+      en: "Disable word wrap",
+      ja: "自動折り返しを無効化",
+      ru: "Отключить перенос строк",
+      eo: "Malŝalti aŭtomatan linian ĉirkaŭigon",
+    } satisfies Dict,
   },
 
   /** License page */

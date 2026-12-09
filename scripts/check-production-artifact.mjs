@@ -12,7 +12,7 @@ const textExtensions = new Set([
   ".xml",
 ]);
 const UNSIGNED_IMGPROXY_URL_PATTERN =
-  /img\.sylvan\.cafe\/unsafe(?:[/'"\s<]|$)/i;
+  /img\.sylvan\.(?:me|cafe)\/unsafe(?:[/'"\s<]|$)/i;
 
 async function listTextFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });

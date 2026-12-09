@@ -1,0 +1,15 @@
+---
+import { UI } from "@/i18n/ui";
+import { resolveLocale, t } from "@/i18n/utils";
+
+const locale = resolveLocale(Astro.currentLocale);
+const labelEnable = t(UI.codeBlock.enableWrap, locale);
+const labelDisable = t(UI.codeBlock.disableWrap, locale);
+---
+
+<div
+  hidden
+  data-code-wrap-labels
+  data-label-enable={labelEnable}
+  data-label-disable={labelDisable}
+></div>
