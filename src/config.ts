@@ -116,9 +116,9 @@ export const THEME_DEFS = {
 export type ThemeScheme = keyof typeof THEME_DEFS;
 
 export const SITE = {
-  website: "https://blog.sylvan.cafe/",
+  website: "https://blog.sylvan.me/",
   author: "Sylvan",
-  profile: "https://blog.sylvan.cafe/",
+  profile: "https://blog.sylvan.me/",
   desc: "A personal blog about technology, code, and life.",
   title: "Sylvan's Blog",
   lightAndDarkMode: true,
@@ -146,7 +146,7 @@ export const SITE = {
   timezone: "Asia/Bangkok", // Default global timezone (IANA format)
   analytics: {
     umami: {
-      url: "https://umami.sylvan.cafe",
+      url: "https://umami.sylvan.me",
       websiteId: "636e674b-026b-4730-b2dc-cd79336f463c",
     },
   },

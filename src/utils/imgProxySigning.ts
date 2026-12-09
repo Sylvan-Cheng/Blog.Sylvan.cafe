@@ -2,7 +2,7 @@ import { createHmac } from "node:crypto";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 
-const IMGPROXY_HOST = "https://img.sylvan.cafe";
+const IMGPROXY_HOST = "https://img.sylvan.me";
 const SIGNATURE_SIZE = 12;
 
 function loadLocalEnvironment(): void {

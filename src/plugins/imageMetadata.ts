@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const S3_BASE = "https://s3.sylvan.cafe/";
+const S3_BASE = "https://s3.sylvan.me/";
 const METADATA_PATH = resolve(
   process.cwd(),
   "src/generated/image-metadata.json",

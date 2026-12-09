@@ -80,7 +80,7 @@ TOC には表示されませんが、ページ上では通常通りレンダリ�
 
 [Astro 公式サイト](https://astro.build/) はこのブログで使用している静的サイトジェネレーターです。
 
-<img src="https://s3.sylvan.cafe/img/blog/2026/05/ENDFIELD-1778172445940.avif" alt="アークナイツ：エンドフィールド" width="800" height="450" loading="lazy" />
+<img src="https://s3.sylvan.me/img/blog/2026/05/ENDFIELD-1778172445940.avif" alt="アークナイツ：エンドフィールド" width="800" height="450" loading="lazy" />
 
 ### 引用
 

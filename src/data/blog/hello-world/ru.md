@@ -80,7 +80,7 @@ TOC включает только h2 и h3, но статья содержит �
 
 [Сайт Astro](https://astro.build/) — генератор статических сайтов, используемый в этом блоге.
 
-<img src="https://s3.sylvan.cafe/img/blog/2026/05/ENDFIELD-1778172445940.avif" alt="Arknights: Endfield" width="800" height="450" loading="lazy" />
+<img src="https://s3.sylvan.me/img/blog/2026/05/ENDFIELD-1778172445940.avif" alt="Arknights: Endfield" width="800" height="450" loading="lazy" />
 
 ### Цитаты
 

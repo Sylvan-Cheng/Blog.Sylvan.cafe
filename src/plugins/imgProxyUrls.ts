@@ -1,6 +1,6 @@
 import { buildImgProxyUrl } from "../utils/imgProxySigning";
 
-const S3_BLOG_BASE = "https://s3.sylvan.cafe/img/blog/";
+const S3_BLOG_BASE = "https://s3.sylvan.me/img/blog/";
 
 export function buildImgProxyUrls(
   src: string,

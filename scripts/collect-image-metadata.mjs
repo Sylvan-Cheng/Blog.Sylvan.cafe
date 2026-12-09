@@ -15,10 +15,10 @@ const FAILURE_REPORT_PATH = resolve(
   "artifacts/image-metadata-failures.json",
 );
 const REQUEST_CONCURRENCY = 4;
-const S3_ORIGIN = "https://s3.sylvan.cafe/";
+const S3_ORIGIN = "https://s3.sylvan.me/";
 const S3_BLOG_BASE = `${S3_ORIGIN}img/blog/`;
 const IMAGE_MARKDOWN_PATTERN =
-  /!\[[^\]]*]\((https:\/\/s3\.sylvan\.cafe\/[^)\s]+)(?:\s+["'][^"']*["'])?\)|<img\b[^>]*\bsrc=["'](https:\/\/s3\.sylvan\.cafe\/[^"']+)["'][^>]*>/gi;
+  /!\[[^\]]*]\((https:\/\/s3\.sylvan\.me\/[^)\s]+)(?:\s+["'][^"']*["'])?\)|<img\b[^>]*\bsrc=["'](https:\/\/s3\.sylvan\.me\/[^"']+)["'][^>]*>/gi;
 
 async function listMarkdownFiles(dir) {
   const entries = await import("node:fs/promises").then(({ readdir }) =>
@@ -74,7 +74,7 @@ async function fetchImageMetadata(url, metadataUrl = buildMetadataFetchUrl(url))
     headers: {
       Accept: "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
       "User-Agent":
-        "Mozilla/5.0 (compatible; SylvanCafeImageMetadata/1.0; +https://blog.sylvan.cafe/)",
+        "Mozilla/5.0 (compatible; SylvanCafeImageMetadata/1.0; +https://blog.sylvan.me/)",
     },
     returnDetails: true,
   });

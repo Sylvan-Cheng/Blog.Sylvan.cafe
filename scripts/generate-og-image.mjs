@@ -9,7 +9,7 @@ const nodeModules = resolve(process.cwd(), "node_modules/@fontsource");
 const site = {
   desc: "A personal blog about technology, code, and life.",
   title: "Sylvan's Blog",
-  website: "https://blog.sylvan.cafe/",
+  website: "https://blog.sylvan.me/",
 };
 
 const og = {
