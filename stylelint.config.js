@@ -44,6 +44,7 @@ export default {
     },
   ],
   ignoreFiles: [
+    "artifacts/**",
     "dist/**",
     "node_modules/**",
     "public/assets/katex.min.css",

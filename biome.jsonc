@@ -25,7 +25,12 @@
     }
   },
   "files": {
-    "includes": ["src/**/*.{js,ts,astro,mjs,mts}", "*.config.*", "*.jsonc"],
+    "includes": [
+      "src/**/*.{js,ts,astro,mjs,mts}",
+      "*.config.*",
+      "*.jsonc",
+      "!!artifacts"
+    ],
     "ignoreUnknown": true,
     "maxSize": 5242880
   },
